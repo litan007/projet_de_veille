@@ -1,0 +1,7 @@
+# Dépendances du frontend P08 (Python 3.10+)
+Flask>=3.0,<4.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+
+# Facultatif en production (serveur WSGI) :
+# gunicorn>=21.2,<23.0

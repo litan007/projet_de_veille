@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title"><span>Nodes</span></div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="gl-card">
+      <div class="gl-card-header"><h2 class="gl-card-title">Cluster Nodes</h2></div>
+      <div class="table-responsive">
+        <table class="gl-table">
+          <thead><tr><th>Node ID</th><th>Node</th><th>Status</th><th>Throughput</th><th>Uptime</th></tr></thead>
+          <tbody id="nodesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="gl-card mb-3">
+      <div class="gl-card-header"><h2 class="gl-card-title">Cluster Health</h2></div>
+      <div class="gl-card-body" id="clusterHealth"></div>
+    </div>
+    <div class="gl-card">
+      <div class="gl-card-header"><h2 class="gl-card-title">Infrastructure</h2></div>
+      <div class="gl-card-body" style="display:flex;justify-content:center;align-items:center;min-height:220px;">
+        <svg width="220" height="170" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Server illustration">
+          <defs><linearGradient id="srvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E88E5"/><stop offset="100%" stop-color="#0D47A1"/></linearGradient></defs>
+          <rect x="30" y="20" width="160" height="34" rx="4" fill="url(#srvG)"/><rect x="30" y="62" width="160" height="34" rx="4" fill="url(#srvG)"/><rect x="30" y="104" width="160" height="34" rx="4" fill="url(#srvG)"/>
+          <circle cx="50" cy="37" r="4" fill="#7DD3FC"/><circle cx="50" cy="79" r="4" fill="#7DD3FC"/><circle cx="50" cy="121" r="4" fill="#7DD3FC"/>
+          <rect x="65" y="33" width="50" height="3" rx="1.5" fill="rgba(255,255,255,.5)"/><rect x="65" y="75" width="50" height="3" rx="1.5" fill="rgba(255,255,255,.5)"/><rect x="65" y="117" width="50" height="3" rx="1.5" fill="rgba(255,255,255,.5)"/>
+          <rect x="140" y="31" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="154" y="31" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="168" y="31" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/>
+          <rect x="140" y="73" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="154" y="73" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="168" y="73" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/>
+          <rect x="140" y="115" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="154" y="115" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/><rect x="168" y="115" width="10" height="12" rx="2" fill="rgba(255,255,255,.25)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/nodes.js') }}"></script>{% endblock %}

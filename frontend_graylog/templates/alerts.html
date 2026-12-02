@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title">
+  <span>Alerts</span>
+  <button class="gl-btn gl-btn-orange" id="btnCreateDef"><i class="bi bi-plus-lg"></i> Create event definition</button>
+</div>
+
+<div class="gl-card mb-3">
+  <div class="gl-card-header"><h2 class="gl-card-title">Event Definitions</h2></div>
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Title</th><th>Description</th><th>Status</th><th style="width:120px;">Actions</th></tr></thead>
+      <tbody id="defsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="gl-card">
+  <div class="gl-card-header"><h2 class="gl-card-title">Notifications</h2></div>
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Title</th><th>Type</th><th>Status</th></tr></thead>
+      <tbody id="notifsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="defModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content gl-modal">
+      <div class="modal-header"><h5 class="modal-title" id="defModalTitle">Create event definition</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="defId">
+        <div class="mb-3"><label class="form-label">Title</label><input class="form-control" id="defTitle"></div>
+        <div class="mb-3"><label class="form-label">Description</label><input class="form-control" id="defDesc"></div>
+        <div class="mb-3"><label class="form-label">Status</label>
+          <select class="form-select" id="defStatus"><option>Enabled</option><option>Disabled</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="gl-btn gl-btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="gl-btn gl-btn-orange" id="saveDefBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>{% endblock %}

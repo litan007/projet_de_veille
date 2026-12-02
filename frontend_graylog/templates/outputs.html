@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title">
+  <span>Outputs</span>
+  <button class="gl-btn gl-btn-orange" id="btnAddOutput"><i class="bi bi-plus-lg"></i> Add output</button>
+</div>
+
+<div class="gl-card">
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Title</th><th>Type</th><th>Destination</th><th>Status</th><th style="width:120px;">Actions</th></tr></thead>
+      <tbody id="outputsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="outputModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content gl-modal">
+    <div class="modal-header"><h5 class="modal-title" id="outputModalTitle">Add output</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="outputId">
+      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" id="outputTitle"></div>
+      <div class="mb-3"><label class="form-label">Type</label><select class="form-select" id="outputType"><option>Syslog</option><option>Kafka</option><option>GELF</option><option>HTTP</option></select></div>
+      <div class="mb-3"><label class="form-label">Destination</label><input class="form-control" id="outputDest" placeholder="host:port"></div>
+      <div class="mb-3"><label class="form-label">Status</label><select class="form-select" id="outputStatus"><option>Running</option><option>Stopped</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="gl-btn gl-btn-outline" data-bs-dismiss="modal">Cancel</button><button class="gl-btn gl-btn-orange" id="saveOutputBtn">Save</button></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/outputs.js') }}"></script>{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title">
+  <span>Streams</span>
+  <button class="gl-btn gl-btn-orange" id="btnCreateStream"><i class="bi bi-plus-lg"></i> Create stream</button>
+</div>
+
+<div class="gl-card">
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Title</th><th>Description</th><th>Rules</th><th>Status</th><th style="width:140px;">Actions</th></tr></thead>
+      <tbody id="streamsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="streamModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content gl-modal">
+      <div class="modal-header"><h5 class="modal-title" id="streamModalTitle">Create stream</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="streamId">
+        <div class="mb-3"><label class="form-label">Title</label><input class="form-control" id="streamTitle"></div>
+        <div class="mb-3"><label class="form-label">Description</label><input class="form-control" id="streamDesc"></div>
+        <div class="mb-3"><label class="form-label">Rules</label><input class="form-control" id="streamRules" type="number" min="0" value="0"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="gl-btn gl-btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="gl-btn gl-btn-orange" id="saveStreamBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/streams.js') }}"></script>{% endblock %}

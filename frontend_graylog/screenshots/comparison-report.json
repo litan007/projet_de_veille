@@ -1,0 +1,140 @@
+{
+  "reference": "frontend_graylog/reference/graylog-reference.png (1536x1024 collage, 8 tiles 384x512)",
+  "tiles": "frontend_graylog/references/pages/01-overview.png .. 08-outputs.png",
+  "analysis_method": "Pillow+NumPy measurable analysis (dimensions, mean RGB, orange/green/red pixel counts, topbar dark-row heuristic). OpenCV installed; Hough line analysis attempted but heuristic. No semantic visual interpretation (model has no image vision).",
+  "limitations": [
+    "Browser screenshots could not be captured automatically: tools.browser.screenshot failed with 'Screenshot needs a visible tab. Call browser.tabs.focus and keep its desktop window visible.'",
+    "Playwright is not installed in .venv and was not installed during this run to avoid heavy browser download in this environment.",
+    "Pixel-perfect visual parity cannot be certified without human/vision-based comparison."
+  ],
+  "measurable_reference_findings": {
+    "01-overview.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 25,
+      "orange_px": 1485,
+      "green_px": 523,
+      "red_px": 708,
+      "mean_rgb": [
+        26.3,
+        24.2,
+        22.1
+      ]
+    },
+    "02-search.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 25,
+      "orange_px": 5210,
+      "green_px": 1463,
+      "red_px": 2013,
+      "mean_rgb": [
+        30.5,
+        27.7,
+        21.8
+      ]
+    },
+    "03-streams.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 25,
+      "orange_px": 3942,
+      "green_px": 244,
+      "red_px": 338,
+      "mean_rgb": [
+        23.6,
+        22.4,
+        20.8
+      ]
+    },
+    "04-alerts.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 25,
+      "orange_px": 3867,
+      "green_px": 325,
+      "red_px": 336,
+      "mean_rgb": [
+        23.3,
+        22.9,
+        21.7
+      ]
+    },
+    "05-dashboards.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 26,
+      "orange_px": 4396,
+      "green_px": 779,
+      "red_px": 952,
+      "mean_rgb": [
+        30.2,
+        28.1,
+        24.8
+      ]
+    },
+    "06-inputs.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 26,
+      "orange_px": 1404,
+      "green_px": 64,
+      "red_px": 493,
+      "mean_rgb": [
+        22.1,
+        22.8,
+        23.8
+      ]
+    },
+    "07-nodes.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 21,
+      "orange_px": 1486,
+      "green_px": 1073,
+      "red_px": 389,
+      "mean_rgb": [
+        20.1,
+        22.3,
+        22.2
+      ]
+    },
+    "08-outputs.png": {
+      "size": [
+        384,
+        512
+      ],
+      "topbar_dark_row_guess": 21,
+      "orange_px": 3153,
+      "green_px": 258,
+      "red_px": 474,
+      "mean_rgb": [
+        20.8,
+        19.9,
+        18.7
+      ]
+    }
+  },
+  "corrections_applied": [
+    "Dashboards: Messages per Minute changed to 2 line curves with filled areas (Ingested blue, Processed green) per spec; data shape updated in app.py and JS.",
+    "Dashboards: Log Levels changed to doughnut with 3 segments INFO/WARN/ERROR (blue/yellow/red), cutout 62%, bottom legend per spec.",
+    "Search: histogram kept as narrow stacked bars (green/yellow/red), 30 labels, compact barPercentage/categoryPercentage 0.9.",
+    "Overview: System Activity kept as 2 filled curves (green/red) with irregular demo data and discreet grid/border colors.",
+    "No changes to login, auth, backend routes, or Flask structure."
+  ],
+  "tests": "smoke_test.py: 20/20 passed"
+}

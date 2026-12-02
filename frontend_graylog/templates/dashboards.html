@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title">
+  <span>Dashboards</span>
+  <button class="gl-btn gl-btn-orange" id="btnCreateDash"><i class="bi bi-plus-lg"></i> Create dashboard</button>
+</div>
+
+<div class="row g-3 mb-3" id="dashCards"></div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-8">
+    <div class="gl-card h-100">
+      <div class="gl-card-header"><h2 class="gl-card-title">Messages per Minute</h2></div>
+      <div class="gl-card-body"><div class="gl-chart-wrap"><canvas id="mpmChart"></canvas></div></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="gl-card h-100">
+      <div class="gl-card-header"><h2 class="gl-card-title">Log Levels</h2></div>
+      <div class="gl-card-body"><div class="gl-chart-wrap"><canvas id="levelsChart"></canvas></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4"><div class="gl-stat-card"><div class="gl-stat-label">Total Messages</div><div class="gl-stat-value" id="dTotal">2.5K</div></div></div>
+  <div class="col-md-4"><div class="gl-stat-card"><div class="gl-stat-label">Sources</div><div class="gl-stat-value" id="dSources">12</div></div></div>
+  <div class="col-md-4"><div class="gl-stat-card"><div class="gl-stat-label">Streams</div><div class="gl-stat-value" id="dStreams">4</div></div></div>
+</div>
+
+<div class="modal fade" id="dashModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content gl-modal">
+    <div class="modal-header"><h5 class="modal-title">Create dashboard</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" id="dashTitle"></div>
+      <div class="mb-3"><label class="form-label">Description</label><input class="form-control" id="dashDesc"></div>
+    </div>
+    <div class="modal-footer"><button class="gl-btn gl-btn-outline" data-bs-dismiss="modal">Cancel</button><button class="gl-btn gl-btn-orange" id="saveDashBtn">Save</button></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboards.js') }}"></script>{% endblock %}

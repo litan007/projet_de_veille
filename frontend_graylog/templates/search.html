@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title">Search</div>
+
+<div class="gl-card mb-3">
+  <div class="gl-card-body">
+    <div class="gl-toolbar mb-0">
+      <div class="gl-searchbar">
+        <input type="text" class="gl-input" id="searchQuery" placeholder="Search logs..." style="max-width:520px;">
+        <button class="gl-btn gl-btn-orange" id="searchBtn"><i class="bi bi-search"></i> Search</button>
+        <select class="gl-select" id="searchRange">
+          <option>Last 1 hour</option>
+          <option>Last 6 hours</option>
+          <option>Last 24 hours</option>
+          <option>Last 7 days</option>
+        </select>
+      </div>
+      <div class="gl-muted" id="searchCount">Found 2,458 messages</div>
+    </div>
+  </div>
+</div>
+
+<div class="gl-card mb-3">
+  <div class="gl-card-header"><h2 class="gl-card-title">Message Histogram</h2></div>
+  <div class="gl-card-body">
+    <div class="gl-chart-wrap"><canvas id="histogramChart"></canvas></div>
+  </div>
+</div>
+
+<div class="gl-card">
+  <div class="gl-card-header"><h2 class="gl-card-title">Latest Messages</h2></div>
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Level</th><th>Message</th></tr></thead>
+      <tbody id="messagesBody"></tbody>
+    </table>
+  </div>
+  <div class="gl-pagination" id="searchPagination"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/search.js') }}"></script>{% endblock %}

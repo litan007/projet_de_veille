@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-heading">
+  <div>
+    <div class="gl-eyebrow">SYSTEM OVERVIEW</div>
+    <h1>Overview</h1>
+  </div>
+  <div class="gl-live-status"><span class="gl-live-pulse"></span> Live data <span>24h</span></div>
+</div>
+
+<div class="row g-3 mb-4 gl-metrics">
+  <div class="col-xl-4 col-md-6">
+    <div class="gl-stat-card">
+      <div class="gl-stat-icon blue"><i class="bi bi-envelope-paper"></i></div>
+      <div class="gl-stat-main">
+        <div class="gl-stat-label">Total Messages</div>
+        <div class="gl-stat-value" id="statTotal">2.5K</div>
+        <div class="gl-stat-trend up"><i class="bi bi-arrow-up-right"></i> 12.4% <span>vs yesterday</span></div>
+      </div>
+      <div class="gl-sparkline" id="totalSpark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-md-6">
+    <div class="gl-stat-card">
+      <div class="gl-stat-icon yellow"><i class="bi bi-exclamation-triangle"></i></div>
+      <div class="gl-stat-main">
+        <div class="gl-stat-label">Warnings</div>
+        <div class="gl-stat-value yellow" id="statWarnings">128</div>
+        <div class="gl-stat-trend down"><i class="bi bi-arrow-down-right"></i> 3.1% <span>vs yesterday</span></div>
+      </div>
+      <div class="gl-sparkline warning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-md-12">
+    <div class="gl-stat-card">
+      <div class="gl-stat-icon red"><i class="bi bi-x-octagon"></i></div>
+      <div class="gl-stat-main">
+        <div class="gl-stat-label">Errors</div>
+        <div class="gl-stat-value red" id="statErrors">37</div>
+        <div class="gl-stat-trend down"><i class="bi bi-arrow-down-right"></i> 8.2% <span>vs yesterday</span></div>
+      </div>
+      <div class="gl-sparkline danger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="gl-chart-panel mb-4">
+  <div class="gl-chart-panel-header">
+    <div>
+      <div class="gl-card-kicker">TRAFFIC ANALYSIS</div>
+      <h2 class="gl-card-title">System Activity</h2>
+    </div>
+    <div class="gl-range-switch" aria-label="Chart range">
+      <button type="button" class="active">24H</button>
+      <button type="button">7D</button>
+      <button type="button">30D</button>
+    </div>
+  </div>
+  <div class="gl-chart-layout">
+    <div class="gl-chart-wrap gl-chart-wrap-modern"><canvas id="activityChart"></canvas></div>
+    <aside class="gl-chart-insights">
+      <div class="gl-insight-label">Peak activity</div>
+      <strong>18:00</strong>
+      <div class="gl-insight-progress"><i style="width:84%"></i></div>
+      <div class="gl-insight-meta"><span>310 messages</span><span>84%</span></div>
+      <div class="gl-insight-divider"></div>
+      <div class="gl-insight-label">Health score</div>
+      <div class="gl-health-score"><span>98</span><small>/100</small></div>
+      <div class="gl-health-good"><i class="bi bi-check-circle-fill"></i> Operational</div>
+    </aside>
+  </div>
+</div>
+
+<div class="gl-card">
+  <div class="gl-card-header">
+    <h2 class="gl-card-title">Recent Activity</h2>
+  </div>
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Level</th><th>Message</th></tr></thead>
+      <tbody id="recentBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/overview.js') }}"></script>{% endblock %}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer un compte · Graylog Open</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/auth.css" rel="stylesheet">
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <section class="auth-brand-panel" aria-label="Présentation">
+      <div class="brand-content">
+        <div class="logo-wrap">
+          <img src="../img/logo-graylog-open.png" alt="Logo Graylog Open" class="logo-spin">
+        </div>
+        <h1>Graylog <span>Open</span></h1>
+        <p>Centralisez, supervisez et analysez vos journaux de sécurité depuis une interface unifiée.</p>
+        <div class="brand-badge"><i class="bi bi-shield-check"></i> Espace de supervision sécurisé</div>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+          <h2>Créer un compte</h2>
+          <p class="subtitle">Rejoignez votre espace de supervision Graylog Open.</p>
+        </div>
+
+        <div id="feedback" class="auth-feedback" role="status" aria-live="polite"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="fullname">Nom complet</label>
+            <div class="input-wrap">
+              <i class="bi bi-person-vcard field-icon"></i>
+              <input type="text" id="fullname" name="fullname" placeholder="Ex. Marie Dupont" autocomplete="name" required>
+            </div>
+            <div class="field-error" id="fullnameError"></div>
+          </div>
+
+          <div class="field">
+            <label for="username">Identifiant</label>
+            <div class="input-wrap">
+              <i class="bi bi-person field-icon"></i>
+              <input type="text" id="username" name="username" placeholder="Ex. mdupont" autocomplete="username" required minlength="3">
+            </div>
+            <div class="field-error" id="usernameError"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Adresse e-mail</label>
+            <div class="input-wrap">
+              <i class="bi bi-envelope field-icon"></i>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
+            </div>
+            <div class="field-error" id="emailError"></div>
+          </div>
+
+          <div class="field">
+            <label for="password">Mot de passe</label>
+            <div class="input-wrap">
+              <i class="bi bi-lock field-icon"></i>
+              <input type="password" id="password" name="password" placeholder="Créez un mot de passe" autocomplete="new-password" required minlength="8">
+              <button type="button" class="toggle-password" data-target="password" aria-label="Afficher le mot de passe"><i class="bi bi-eye"></i></button>
+            </div>
+            <div class="field-error" id="passwordError"></div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirmer le mot de passe</label>
+            <div class="input-wrap">
+              <i class="bi bi-shield-lock field-icon"></i>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Répétez le mot de passe" autocomplete="new-password" required minlength="8">
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Afficher la confirmation du mot de passe"><i class="bi bi-eye"></i></button>
+            </div>
+            <div class="field-error" id="confirmPasswordError"></div>
+            <div class="match-status" id="matchStatus" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn-auth"><i class="bi bi-person-check"></i> Créer mon compte</button>
+        </form>
+
+        <div class="demo-note"><i class="bi bi-info-circle"></i> Interface de démonstration frontend uniquement : aucune inscription réelle n'est effectuée.</div>
+
+        <p class="auth-links">Déjà un compte ? <a href="/login">Se connecter</a></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('registerForm');
+      const feedback = document.getElementById('feedback');
+      const fields = {
+        fullname: document.getElementById('fullname'),
+        username: document.getElementById('username'),
+        email: document.getElementById('email'),
+        password: document.getElementById('password'),
+        confirmPassword: document.getElementById('confirmPassword')
+      };
+      const errors = {
+        fullname: document.getElementById('fullnameError'),
+        username: document.getElementById('usernameError'),
+        email: document.getElementById('emailError'),
+        password: document.getElementById('passwordError'),
+        confirmPassword: document.getElementById('confirmPasswordError')
+      };
+      const matchStatus = document.getElementById('matchStatus');
+
+      function setError(input, el, msg) {
+        el.textContent = msg;
+        input.classList.toggle('is-invalid', Boolean(msg));
+        if (!msg && input.value) input.classList.add('is-valid'); else if (msg) input.classList.remove('is-valid');
+        return !msg;
+      }
+      function clearValid(input) { if (!input.value) input.classList.remove('is-valid', 'is-invalid'); }
+
+      function validateFullname() {
+        const v = fields.fullname.value.trim();
+        return setError(fields.fullname, errors.fullname, !v ? 'Le nom complet est requis.' : v.length < 2 ? 'Le nom complet est trop court.' : '');
+      }
+      function validateUsername() {
+        const v = fields.username.value.trim();
+        return setError(fields.username, errors.username, !v ? "L'identifiant est requis." : v.length < 3 ? "L'identifiant doit contenir au moins 3 caractères." : '');
+      }
+      function validateEmail() {
+        const v = fields.email.value.trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        return setError(fields.email, errors.email, !v ? "L'adresse e-mail est requise." : !ok ? 'Veuillez saisir une adresse e-mail valide.' : '');
+      }
+      function validatePassword() {
+        const v = fields.password.value;
+        const ok = setError(fields.password, errors.password, !v ? 'Le mot de passe est requis.' : v.length < 8 ? 'Le mot de passe doit contenir au moins 8 caractères.' : '');
+        updateMatch();
+        return ok;
+      }
+      function updateMatch() {
+        const p = fields.password.value;
+        const c = fields.confirmPassword.value;
+        if (!c) { matchStatus.textContent = ''; matchStatus.className = 'match-status'; clearValid(fields.confirmPassword); errors.confirmPassword.textContent = ''; return true; }
+        if (p === c) {
+          matchStatus.textContent = '✓ Les mots de passe correspondent.';
+          matchStatus.className = 'match-status ok';
+          fields.confirmPassword.classList.add('is-valid');
+          fields.confirmPassword.classList.remove('is-invalid');
+          errors.confirmPassword.textContent = '';
+          return true;
+        }
+        matchStatus.textContent = '✕ Les mots de passe ne correspondent pas.';
+        matchStatus.className = 'match-status no';
+        fields.confirmPassword.classList.add('is-invalid');
+        fields.confirmPassword.classList.remove('is-valid');
+        return false;
+      }
+      function validateConfirm() {
+        const c = fields.confirmPassword.value;
+        if (!c) return setError(fields.confirmPassword, errors.confirmPassword, 'Veuillez confirmer le mot de passe.');
+        const match = fields.password.value === c;
+        if (!match) { errors.confirmPassword.textContent = 'Les mots de passe ne correspondent pas.'; fields.confirmPassword.classList.add('is-invalid'); return false; }
+        return updateMatch();
+      }
+
+      fields.fullname.addEventListener('input', validateFullname);
+      fields.username.addEventListener('input', validateUsername);
+      fields.email.addEventListener('input', validateEmail);
+      fields.password.addEventListener('input', validatePassword);
+      fields.confirmPassword.addEventListener('input', function () { updateMatch(); if (errors.confirmPassword.textContent) validateConfirm(); });
+
+      document.querySelectorAll('.toggle-password').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const input = document.getElementById(btn.dataset.target);
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+          btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        feedback.className = 'auth-feedback';
+        feedback.innerHTML = '';
+        const ok = [validateFullname(), validateUsername(), validateEmail(), validatePassword(), validateConfirm()].every(Boolean);
+        if (!ok) {
+          feedback.className = 'auth-feedback error show';
+          feedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i><div><strong>Formulaire incomplet</strong>Veuillez corriger les champs indiqués avant de continuer.</div>';
+          return;
+        }
+        feedback.className = 'auth-feedback success show';
+        feedback.innerHTML = '<i class="bi bi-check-circle-fill"></i><div><strong>Demande enregistrée (démonstration)</strong>Le formulaire est valide. Dans la version finale, cette action créera un compte via le backend. Aucune inscription réelle n\'a été effectuée.</div>';
+        form.reset();
+        Object.values(fields).forEach(function (i) { i.classList.remove('is-valid', 'is-invalid'); });
+        matchStatus.textContent = ''; matchStatus.className = 'match-status';
+      });
+    })();
+  </script>
+</body>
+</html>

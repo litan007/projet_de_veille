@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gl-page-title"><span>Inputs</span></div>
+
+<div class="gl-card mb-3">
+  <div class="gl-card-body">
+    <div class="gl-toolbar mb-0">
+      <select class="gl-select" id="inputTypeSelect" style="min-width:260px;"><option value="">Select input</option></select>
+      <button class="gl-btn gl-btn-orange" id="btnLaunchInput">Launch new input</button>
+      <div class="spacer"></div>
+      <input class="gl-input" id="inputSearch" placeholder="Search inputs..." style="width:220px;">
+      <select class="gl-select" id="inputStatusFilter"><option value="">All statuses</option><option value="running">Running</option><option value="stopped">Stopped</option></select>
+    </div>
+  </div>
+</div>
+
+<div class="gl-card">
+  <div class="gl-card-header"><h2 class="gl-card-title">Input States</h2></div>
+  <div class="table-responsive">
+    <table class="gl-table">
+      <thead><tr><th>Title</th><th>Type</th><th>Node</th><th>Status</th><th>Throughput</th><th style="width:120px;">Actions</th></tr></thead>
+      <tbody id="inputsBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="inputModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content gl-modal">
+    <div class="modal-header"><h5 class="modal-title">Launch new input</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" id="inputTitle"></div>
+      <div class="mb-3"><label class="form-label">Type</label><select class="form-select" id="inputType"></select></div>
+      <div class="mb-3"><label class="form-label">Node</label><input class="form-control" id="inputNode" value="graylog-node-1"></div>
+    </div>
+    <div class="modal-footer"><button class="gl-btn gl-btn-outline" data-bs-dismiss="modal">Cancel</button><button class="gl-btn gl-btn-orange" id="saveInputBtn">Launch</button></div>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/inputs.js') }}"></script>{% endblock %}
